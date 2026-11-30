@@ -12,12 +12,20 @@ import csv
 import json
 import logging
 import os
+import re
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 logger = logging.getLogger("keyword_agent.gsc_data")
+
+BOT_NOISE_QUERY_RE = re.compile(r"^(?:ai|youtube)\d{3,}$", re.I)
+
+
+def is_bot_noise_query(query: str) -> bool:
+    """Return True for synthetic scraper queries like ai52752 or youtube12345."""
+    return bool(BOT_NOISE_QUERY_RE.match(query.strip()))
 
 
 @dataclass
@@ -207,7 +215,7 @@ class GSCDataEngine:
                 if not row or len(row) <= q_idx:
                     continue
                 q_text = row[q_idx].strip()
-                if not q_text:
+                if not q_text or is_bot_noise_query(q_text):
                     continue
                 clicks = int(self._parse_num(row[c_idx])) if len(row) > c_idx else 0
                 impressions = int(self._parse_num(row[i_idx])) if len(row) > i_idx else 0
@@ -419,7 +427,7 @@ class GSCDataEngine:
                 ctr=round(float(r.get("ctr", 0.0)) * 100.0, 2),
                 position=round(float(r.get("position", 0.0)), 2),
             )
-            for r in q_rows if r.get("keys")
+            for r in q_rows if r.get("keys") and not is_bot_noise_query(r["keys"][0])
         ]
 
         pages = [
