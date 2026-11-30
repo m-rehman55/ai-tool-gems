@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 
@@ -239,15 +240,22 @@ class SEOOptimizer:
         end = today.isoformat()
 
         try:
-            rows = self.gsc.query_analytics(start, end, ("query", "page"), 50)
+            rows = self.gsc.query_analytics(start, end, ("query", "page"), 500)
         except Exception as exc:
             return {"error": str(exc)}
 
+        bot_noise_re = re.compile(r"^(?:ai|youtube)\d{3,}$", re.I)
+        bot_noise_queries = 0
+        bot_noise_impressions = 0
         query_data: dict[str, dict[str, Any]] = {}
         for row in rows:
             keys = row.get("keys", [])
             q = keys[0] if keys else "unknown"
             p = keys[1] if len(keys) > 1 else None
+            if bot_noise_re.match(q.strip()):
+                bot_noise_queries += 1
+                bot_noise_impressions += int(row.get("impressions", 0))
+                continue
             if q not in query_data:
                 query_data[q] = {"query": q, "pages": [], "impressions": 0, "clicks": 0, "ctr": 0.0, "position": 0.0}
             e = query_data[q]
@@ -296,6 +304,8 @@ class SEOOptimizer:
             "overall_ctr": round(ctr, 2),
             "avg_position": round(avg_pos, 2),
             "queries_tracked": len(sorted_q),
+            "bot_noise_queries": bot_noise_queries,
+            "bot_noise_impressions": bot_noise_impressions,
             "top_queries": sorted_q[:10],
             "opportunities": opportunities,
             "zero_click_queries": zero_click,
@@ -502,7 +512,7 @@ def format_report(report: DailySEOReport) -> str:
         lines.append("📊 GSC Performance:")
         lines.append(f"  Period: {gsc.get('period', '?')}")
         lines.append(f"  Impressions: {gsc.get('total_impressions', 0):,} | Clicks: {gsc.get('total_clicks', 0):,} | CTR: {gsc.get('overall_ctr', 0)}% | Avg Pos: {gsc.get('avg_position', 0)}")
-        lines.append(f"  Queries: {gsc.get('queries_tracked', 0)}")
+        lines.append(f"  Queries (human): {gsc.get('queries_tracked', 0)} | Bot-noise filtered: {gsc.get('bot_noise_queries', 0)} ({gsc.get('bot_noise_impressions', 0)} imp)")
         lines.append("")
 
         if gsc.get("top_queries"):
