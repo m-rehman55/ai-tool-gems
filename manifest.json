@@ -1,0 +1,21 @@
+{
+  "name": "AI Tool Gems Pakistan & Global",
+  "short_name": "AI Tool Gems",
+  "description": "Verified AI tool subscriptions in Pakistan (PKR via EasyPaisa, JazzCash, SadaPay, Raast) and Worldwide (USD via USDT, Binance Pay, Wise).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0d14",
+  "theme_color": "#047857",
+  "icons": [
+    {
+      "src": "/assets/brand-logo-light.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

@@ -57,6 +57,7 @@ APPROVED_ROOT_FILES = {
     "sitemap.xml",
     "sitemap.txt",
     "sitemap.xsl",
+    "feed.xml",
     "llms.txt",
     "llms-full.txt",
     # Apex Domain Mapping
@@ -81,6 +82,8 @@ APPROVED_PUBLIC_DIRS = {
     "blog",
     "prices",
     "deals",
+    "compare",
+    "find",
     "privacy-policy",
     "terms-of-service",
 }

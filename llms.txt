@@ -10,7 +10,10 @@ Last reviewed: 2026-10-24
 - [Homepage](https://aitoolgems.tech/) — complete marketplace, software license keys, finder, ordering process, and FAQs
 - [All Tools Directory](https://aitoolgems.tech/tools/) — complete 2026 directory of 65 verified AI software tools, subscriptions, and license keys
 - [Deals](https://aitoolgems.tech/deals/) — current discounted software marketplace directory with bundle savings
+- [Compare AI Tools](https://aitoolgems.tech/compare/) — side-by-side PKR & USD comparison matrix for flagship AI subscriptions
+- [Interactive Tool Finder](https://aitoolgems.tech/find/) — filter verified AI tools by workflow, PKR/USD budget, and access type
 - [Price Index](https://aitoolgems.tech/prices/) — full 2026 directory of verified AI tools and subscription rates in PKR and USD
+- [RSS Discovery Feed](https://aitoolgems.tech/feed.xml) — RSS 2.0 feed of new guides, pricing updates, and comparison matrices
 - [About](https://aitoolgems.tech/about.html) — marketplace identity, listing process, and independence disclosure
 - [How We Review](https://aitoolgems.tech/how-we-review.html) — listing review method, source policy, access definitions, and corrections process
 - [How We Price](https://aitoolgems.tech/how-we-price.html) — pricing transparency, currency conversion, and fee structure
