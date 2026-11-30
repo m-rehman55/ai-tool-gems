@@ -42,8 +42,7 @@ public-site/
 dist/
 
 # Diagnostic & Operational Reports
-reports/*
-!reports/gsc-live/
+reports/
 
 
 # Private user docs / tax certs

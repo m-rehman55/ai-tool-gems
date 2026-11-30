@@ -20,7 +20,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 logger = logging.getLogger("keyword_agent.gsc_data")
 
-BOT_NOISE_QUERY_RE = re.compile(r"^(?:ai|youtube)\d{3,}$", re.I)
+BOT_NOISE_QUERY_RE = re.compile(r"^(?:ai|youtube)\d+$", re.I)
 
 
 def is_bot_noise_query(query: str) -> bool:

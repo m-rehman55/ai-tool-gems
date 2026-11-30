@@ -1,7 +1,0 @@
-enhancement_type,last_updated,valid_items,invalid_items,warning_items,affected_urls,status_notes
-Product snippets,2026-11-11,54,0,2,"/jp/tools/canva/ (Oct 8), /jp/tools/chatgpt/ (Oct 7)",2 non-critical warnings (missing aggregateRating & review) belong strictly to removed /jp/* URLs aging out of 90d rollup
-Merchant listings,2026-11-11,54,0,0,None,0 warnings across all 6 attributes (hasMerchantReturnPolicy/shippingDetails/availability/validFrom/gtin/description)
-Breadcrumbs,2026-11-11,53,0,0,None,0 issues in last 90 days
-Datasets,2026-11-11,1,0,0,https://aitoolgems.tech/prices/,0 issues in last 90 days
-Review snippets,2026-11-11,92,0,0,Historical pre-cleanup rollup,90d GSC rollup still shows historical review items; live HTML tests enforce removal of unbacked aggregateRating
-

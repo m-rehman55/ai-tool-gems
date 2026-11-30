@@ -1,3 +1,0 @@
-sitemap_url,submitted_date,last_read_date,status,discovered_urls_gsc,discovered_urls_local,videos_discovered,notes
-https://aitoolgems.tech/sitemap.xml,2026-11-12,2026-11-12,Success,111,111,0,"100% parity between GSC Sitemaps UI (111), local link_graph_checker.py (111), and XML count; excludes 13 Wave-2 noindex tools, admin.html, 404.html, /jp/*, and 2 legacy moved stubs"
-

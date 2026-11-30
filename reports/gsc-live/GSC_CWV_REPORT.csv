@@ -1,4 +1,0 @@
-device_or_check,gsc_crux_status,psi_lab_url,psi_timestamp,perf_score,acc_score,bp_score,seo_score,fcp,lcp,tbt,cls,notes
-Mobile,No data (insufficient 90d CrUX field volume),https://aitoolgems.tech/,2026-11-12T20:57:40+05:00,100,100,96,100,1.0 s,1.0 s,40 ms,0,Best Practices 96 due to 'Browser errors were logged to the console' — inspecting live Chrome console in Batch 2
-Desktop,No data (insufficient 90d CrUX field volume),https://aitoolgems.tech/,2026-11-12T20:57:40+05:00,100,100,96,100,0.3 s,0.3 s,30 ms,0,HTTPS 78 URLs evaluated in GSC / 0 Non-HTTPS issues
-
