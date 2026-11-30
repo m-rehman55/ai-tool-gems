@@ -158,7 +158,7 @@ class LinkGraphChecker:
                         path = parsed.path.lstrip('/')
                         frag = parsed.fragment
                         target_file = (path + 'index.html') if (not path or path.endswith('/')) else path
-                        if target_file not in self.html_files:
+                        if target_file not in self.html_files and not (self.repo_root / target_file).is_file():
                             issues.append(Issue(
                                 category="BROKEN_INTERNAL_LINK",
                                 severity="ERROR",
