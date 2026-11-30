@@ -1,0 +1,7 @@
+Reason,Source,Validation,Pages
+Not found (404),Website,Failed,17
+Page with redirect,Website,Failed,2
+Alternative page with proper canonical tag,Website,Failed,2
+Blocked by robots.txt,Website,Passed,0
+Discovered – currently not indexed,Google systems,Passed,29
+Crawled - currently not indexed,Google systems,Passed,0

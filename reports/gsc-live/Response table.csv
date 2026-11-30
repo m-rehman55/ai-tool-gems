@@ -1,0 +1,7 @@
+Response,Total requests ratio
+OK (200),0.8984
+Not found (404),0.0895
+Moved permanently (301),0.0058
+Moved (other),0.0026
+Not modified (304),0.0026
+Page could not be reached,0.0010
