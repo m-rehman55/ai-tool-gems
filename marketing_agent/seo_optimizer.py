@@ -244,7 +244,7 @@ class SEOOptimizer:
         except Exception as exc:
             return {"error": str(exc)}
 
-        bot_noise_re = re.compile(r"^(?:ai|youtube)\d{3,}$", re.I)
+        bot_noise_re = re.compile(r"^(?:ai|youtube)\d+$", re.I)
         bot_noise_queries = 0
         bot_noise_impressions = 0
         query_data: dict[str, dict[str, Any]] = {}

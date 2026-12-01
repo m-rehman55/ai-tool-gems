@@ -1,5 +1,5 @@
 # 🛡️ Google Search Console RE2 Regex Filter Library — AIToolGems Pakistan
-**Last Updated:** `2026-11-20`  
+**Last Updated:** `2026-11-30`  
 **Target Market:** Pakistan (PKR, EasyPaisa, JazzCash, SadaPay)  
 **Syntax Standard:** Google Search Console RE2 Regular Expressions  
 
@@ -312,6 +312,29 @@
   3. Select **Custom (regex)** -> **Matches regex**.
   4. Paste the regex above and click **Apply**.
 - **Metrics to Inspect:** Inquiry conversions and international traffic to policies.html#payments.
+
+
+---
+
+### 🔍 Filter: Exclude Bot Noise & Scraper Queries
+- **Dimension:** `Query`
+- **Filter Mode:** **Doesn't match regex**
+- **RE2 Compatibility:** ✅ RE2 Validated
+- **Copy-Ready Regex:**
+```regex
+(?i)^(?:ai|youtube)\d+$
+```
+- **What it Matches:** Filters out automated scraper queries consisting of 'ai' or 'youtube' followed strictly by numeric strings (e.g. ai37628, ai10029, ai44583).
+- **What it Excludes:** Synthetic scraper and bot noise queries that skew reporting without real buyer intent.
+- **Example Matches:** `chatgpt price in pakistan`, `buy canva pro`, `midjourney pkr`, `ai tools pakistan`
+- **Example Excluded:** `ai37628`, `ai10029`, `ai44583`, `youtube12345`
+- **Edge Cases & False Positives:** Only filters queries starting with 'ai' or 'youtube' where the remainder is pure digits.
+- **How to Apply in GSC:**
+  1. Open Search Console -> Performance -> **Search results**.
+  2. Click **+ New** at the top filter bar and choose **Query**.
+  3. Select **Custom (regex)** -> **Doesn't match regex**.
+  4. Paste the regex above and click **Apply**.
+- **Metrics to Inspect:** Clean buyer impressions, true organic CTR, and real user click-through rates.
 
 
 ---

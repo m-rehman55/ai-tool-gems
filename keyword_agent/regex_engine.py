@@ -297,6 +297,19 @@ class GSCFilterLibrary:
                 "potential_edge_cases": "Ensures tracking of manual WhatsApp inquiry volume from non-PK searchers.",
                 "metrics_to_inspect": "Inquiry conversions and international traffic to policies.html#payments.",
             },
+            # 14. Bot Noise & Synthetic Scraper Query Exclusion
+            {
+                "name": "Exclude Bot Noise & Scraper Queries",
+                "dimension": "Query",
+                "match_type": "Doesn't match regex",
+                "regex": r"(?i)^(?:ai|youtube)\d+$",
+                "matches_summary": "Filters out automated scraper queries consisting of 'ai' or 'youtube' followed strictly by numeric strings (e.g. ai37628, ai10029, ai44583).",
+                "excludes_summary": "Synthetic scraper and bot noise queries that skew reporting without real buyer intent.",
+                "sample_matching": ["chatgpt price in pakistan", "buy canva pro", "midjourney pkr", "ai tools pakistan"],
+                "sample_non_matching": ["ai37628", "ai10029", "ai44583", "youtube12345"],
+                "potential_edge_cases": "Only filters queries starting with 'ai' or 'youtube' where the remainder is pure digits.",
+                "metrics_to_inspect": "Clean buyer impressions, true organic CTR, and real user click-through rates.",
+            },
         ]
 
         filters: List[GSCFilterDefinition] = []
