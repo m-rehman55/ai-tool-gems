@@ -493,10 +493,12 @@ html, body {
 .why-card li svg { color: #4c8b62; }
 
 .faq-section { color: #173c35; }
-.faq-list details, .faq-list details:last-child { border-color: #d4dfd8; }
+.faq-list details, .faq-list details:last-child, .faq-list .faq-item { border-bottom: 1px solid #d4dfd8; padding: 16px 0; }
+.faq-list .faq-item:last-child { border-bottom: none; }
+.faq-list .faq-item h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: #173c35; }
 .faq-list summary { color: #244b40; }
-.faq-list p { color: #687b73; }
-.whatsapp-link { color: #167c50; }
+.faq-list p { color: #475569; margin: 0; line-height: 1.6; }
+.whatsapp-link { color: #047857; }
 
 .final-cta { background: linear-gradient(125deg, #dff4df, #e7f3ff 58%, #f0e8ff); color: #173c35; border-top-color: #d3e5d5; }
 .final-cta::before { background: radial-gradient(circle, rgba(183,239,89,.22), transparent 68%); }
