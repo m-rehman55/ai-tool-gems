@@ -83,10 +83,10 @@ class TestVisibleDirectoryAndCatalogueCompleteness(unittest.TestCase):
             self.assertIn(f'href="{tool}/"', self.tools_html, f"Missing {tool} link in tools/index.html")
 
     def test_homepage_pre_renders_all_65_cards(self):
-        """Assert index.html productGrid contains all 65 pre-rendered tool cards."""
+        """Assert index.html productGrid contains all 209 pre-rendered tool cards (65 core + 144 expanded)."""
         card_ids = re.findall(r'<article[^>]*data-id="([^"]+)"[^>]*>', self.index_html)
-        self.assertEqual(len(card_ids), 65, f"Expected 65 cards in index.html, got {len(card_ids)}")
-        self.assertEqual(len(set(card_ids)), 65, "Expected 65 unique card IDs in index.html")
+        self.assertEqual(len(card_ids), 209, f"Expected 209 cards in index.html, got {len(card_ids)}")
+        self.assertEqual(len(set(card_ids)), 209, "Expected 209 unique card IDs in index.html")
 
         # Verify all 40 commercial present
         for slug in CANONICAL_40_ASSISTED:
@@ -103,11 +103,11 @@ class TestVisibleDirectoryAndCatalogueCompleteness(unittest.TestCase):
             self.assertTrue(page_path.exists(), f"Detail page tools/{slug}/index.html must exist")
 
     def test_directory_cards_have_no_add_to_cart_action(self):
-        """Verify all 65 cards in index.html contain data-add and data-order actions and 0 directory cards."""
+        """Verify all 209 cards in index.html contain data-add and data-order actions and 0 directory cards."""
         card_adds = re.findall(r'data-add="([^"]+)"', self.index_html)
         card_orders = re.findall(r'data-order="([^"]+)"', self.index_html)
-        self.assertEqual(len(card_adds), 65, f"Expected 65 data-add attributes, got {len(card_adds)}")
-        self.assertEqual(len(card_orders), 65, f"Expected 65 data-order attributes, got {len(card_orders)}")
+        self.assertEqual(len(card_adds), 209, f"Expected 209 data-add attributes, got {len(card_adds)}")
+        self.assertEqual(len(card_orders), 209, f"Expected 209 data-order attributes, got {len(card_orders)}")
         dir_cards = re.findall(r'<article[^>]*class="[^"]*directory-card[^"]*"[^>]*>', self.index_html)
         self.assertEqual(len(dir_cards), 0, "Expected 0 directory cards")
 
