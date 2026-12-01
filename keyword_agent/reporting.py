@@ -9,9 +9,10 @@ Outputs:
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 from keyword_agent.gsc_data import GSCDataset
 from keyword_agent.regex_engine import GSCFilterDefinition, GSCFilterLibrary
 from keyword_agent.discovery import KeywordCandidate
@@ -74,6 +75,16 @@ class KeywordReportGenerator:
         today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         md_file = self.reports_dir / f"daily-report-{today}.md"
         json_file = self.reports_dir / f"daily-report-latest.json"
+
+        # Separate synthetic bot/scraper noise (e.g. ai37628, youtube12345) from real buyer queries
+        bot_noise_re = re.compile(r"^(?:ai|youtube)\d+$", re.IGNORECASE)
+        bot_noise_queries = [q for q in gsc_dataset.queries if bot_noise_re.match(q.query.strip())]
+        real_buyer_queries = [q for q in gsc_dataset.queries if not bot_noise_re.match(q.query.strip())]
+        bot_noise_impressions = sum(q.impressions for q in bot_noise_queries)
+        bot_noise_clicks = sum(q.clicks for q in bot_noise_queries)
+        real_buyer_impressions = sum(q.impressions for q in real_buyer_queries)
+        real_buyer_clicks = sum(q.clicks for q in real_buyer_queries)
+        real_buyer_ctr = round((real_buyer_clicks / real_buyer_impressions * 100), 2) if real_buyer_impressions > 0 else 0.0
 
         # Summary counts
         quick_wins = opportunities.get("high_impact_quick_wins", [])
@@ -163,7 +174,9 @@ class KeywordReportGenerator:
 - **Total Impressions:** `{gsc_dataset.total_impressions}`
 - **Average CTR:** `{gsc_dataset.average_ctr}%`
 - **Average Position:** `{gsc_dataset.average_position}`
-- **Active Query Count:** `{len(gsc_dataset.queries)}`
+- **Active Query Count:** `{len(gsc_dataset.queries)}` (`{len(real_buyer_queries)}` real buyer queries, `{len(bot_noise_queries)}` bot-noise `ai<digits>`/`youtube<digits>` queries)
+- **Clean Buyer Traffic (excluding `^(?:ai|youtube)\\d+$`):** `{real_buyer_clicks}` clicks / `{real_buyer_impressions}` impressions (`{real_buyer_ctr}%` CTR)
+- **Bot-Noise Impressions Filtered:** `{bot_noise_impressions}` impressions (`{bot_noise_clicks}` clicks)
 - **Active Pages Tracked:** `{len(gsc_dataset.pages)}`
 - {country_summary}
 
@@ -245,6 +258,12 @@ Approved non-domestic opportunities targeting tool comparisons, alternatives, wo
             "total_impressions": gsc_dataset.total_impressions,
             "average_ctr": gsc_dataset.average_ctr,
             "average_position": gsc_dataset.average_position,
+            "real_buyer_queries_count": len(real_buyer_queries),
+            "real_buyer_impressions": real_buyer_impressions,
+            "real_buyer_clicks": real_buyer_clicks,
+            "real_buyer_ctr": real_buyer_ctr,
+            "bot_noise_queries_count": len(bot_noise_queries),
+            "bot_noise_impressions": bot_noise_impressions,
             "quick_wins_count": len(quick_wins),
             "pakistan_transactional_count": len(pk_trans),
             "international_opportunities_count": len(all_intl),
