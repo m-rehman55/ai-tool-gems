@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="allinone-bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#175C4D"/>
+      <stop offset="55%" stop-color="#2F9F88"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#allinone-bg)"/>
+  <rect x="24" y="24" width="34" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="70" y="24" width="34" height="34" rx="10" fill="#B7EF59"/>
+  <rect x="24" y="70" width="34" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.82"/>
+  <circle cx="87" cy="87" r="17" fill="#FFFFFF" fill-opacity="0.95"/>
+  <path d="M87 77v20M77 87h20" stroke="#175C4D" stroke-width="5" stroke-linecap="round"/>
+</svg>
