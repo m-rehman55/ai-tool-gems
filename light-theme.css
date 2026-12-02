@@ -1929,3 +1929,40 @@ body > footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }
+
+/* Agency Design Division: Responsive & Touch-Target Polish */
+.catalog-directory a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+.catalog-directory a:hover {
+  background: #f0faf4;
+  transform: translateY(-1px);
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .finder-section {
+    grid-template-columns: 1fr !important;
+    gap: 28px;
+  }
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .original-proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .catalog-directory a {
+    min-height: 40px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+  }
+  .currency-btn {
+    min-height: 38px;
+    min-width: 44px;
+  }
+}
