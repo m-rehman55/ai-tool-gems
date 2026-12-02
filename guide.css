@@ -439,6 +439,37 @@ footer.site-footer,
   }
 }
 
+/* AGENCY DESIGN DIVISION: IPAD & MOBILE GUIDE POLISH */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .topbar {
+    padding: 13px 20px;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 20px;
+  }
+  .article {
+    padding: 28px 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .toc a {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  .answer,
+  .note {
+    padding: 16px;
+  }
+}
+
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {

@@ -1136,6 +1136,98 @@ footer.site-footer,
   }
 }
 
+/* ==========================================================
+   AGENCY DESIGN DIVISION: RESPONSIVE SYSTEM
+   Desktop (>=1200px) | iPad & Tablet (768px-1024px) | Mobile (<=760px / <=480px)
+   ========================================================== */
+
+:is(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--neon-cyan, #2f9f88);
+  outline-offset: 2px;
+}
+
+.table-wrap {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 1200px) {
+  .products-grid,
+  #productGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* iPad / Tablet (Portrait & Landscape: 768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .shell {
+    width: min(100% - 40px, 960px);
+  }
+  .site-header {
+    padding: 0 20px;
+    gap: 14px;
+  }
+  .desktop-nav {
+    gap: 18px;
+    font-size: 13px;
+  }
+  .products-grid,
+  #productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px;
+  }
+  .hero {
+    gap: 24px;
+  }
+  .hero-orbit-system {
+    width: 340px;
+    height: 340px;
+  }
+}
+
+/* Mobile & Small Tablet (<= 760px): WCAG 2.2 AA Touch Targets & Overflow Guard */
+@media (max-width: 760px) {
+  .shell {
+    width: min(100% - 28px, 680px);
+  }
+  .card-actions .buy-now-card,
+  .card-actions.directory-actions .buy-now-card {
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+  .card-actions .official-link-btn,
+  .card-actions .add-button,
+  .card-actions .detail-button {
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+  .favorite-toggle {
+    width: 38px;
+    height: 38px;
+  }
+  .tag-chip {
+    min-height: 36px;
+    padding: 6px 11px;
+  }
+}
+
+/* Narrow Mobile (<= 480px): Single-Column Product Grid & Safe Padding */
+@media (max-width: 480px) {
+  .products-grid,
+  #productGrid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+  .product-card {
+    max-width: 100%;
+  }
+  .announcement {
+    font-size: 11px;
+    padding: 8px 12px;
+  }
+}
+
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
