@@ -358,6 +358,7 @@ let state = {
   category: 'All',
   query: '',
   limit: products.length,
+  showAllCatalog: false,
   cart: loadStoredCart(),
   favorites: loadStoredFavorites(),
   compare: [],
@@ -625,6 +626,52 @@ function renderProducts() {
   }
   
   renderFilters();
+  syncCatalogVisibility();
+}
+
+const INITIAL_CATALOG_PREVIEW = 12;
+function syncCatalogVisibility() {
+  const grid = $('#productGrid');
+  const bar = $('#catalogExpandBar');
+  const btn = $('#toggleAllCatalogBtn');
+  const meta = $('#catalogExpandMeta');
+  if (!grid || !bar || !btn) return;
+
+  const cards = [...grid.querySelectorAll('.product-card')];
+  const sortVal = $('#sortSelect') ? $('#sortSelect').value : 'featured';
+  const isDefaultAll = state.category === 'All' && !state.query && sortVal === 'featured';
+
+  if (isDefaultAll && !state.showAllCatalog && cards.length > INITIAL_CATALOG_PREVIEW) {
+    cards.forEach((c, idx) => {
+      c.hidden = idx >= INITIAL_CATALOG_PREVIEW;
+    });
+    const remaining = cards.length - INITIAL_CATALOG_PREVIEW;
+    btn.textContent = `Show All ${cards.length} AI Tools (+${remaining} more)`;
+    btn.setAttribute('aria-expanded', 'false');
+    if (meta) meta.textContent = `Showing top ${INITIAL_CATALOG_PREVIEW} featured tools · Instant search & category filters cover all ${cards.length}`;
+    bar.hidden = false;
+  } else {
+    cards.forEach(c => { c.hidden = false; });
+    if (isDefaultAll && cards.length > INITIAL_CATALOG_PREVIEW) {
+      btn.textContent = `Show Fewer Tools (Top ${INITIAL_CATALOG_PREVIEW})`;
+      btn.setAttribute('aria-expanded', 'true');
+      if (meta) meta.textContent = `Showing all ${cards.length} tools with verified pricing`;
+      bar.hidden = false;
+    } else {
+      bar.hidden = true;
+    }
+  }
+}
+
+const toggleAllCatalogBtn = $('#toggleAllCatalogBtn');
+if (toggleAllCatalogBtn) {
+  toggleAllCatalogBtn.addEventListener('click', () => {
+    state.showAllCatalog = !state.showAllCatalog;
+    syncCatalogVisibility();
+    if (!state.showAllCatalog) {
+      $('#products')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -1723,6 +1770,7 @@ if (needsInitialProductRender) {
 } else {
   productsRendered = true;
   renderFilters();
+  syncCatalogVisibility();
 }
 updateCart();
 updateCompare();
