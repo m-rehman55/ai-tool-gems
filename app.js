@@ -513,7 +513,7 @@ function card(p) {
       <div class="product-specs">
         <span><i></i>${durationDisplay}</span>
         <span>${accessDisplay}</span>
-        <span>🛡️ ${warrantyDisplay}</span>
+        <span>${warrantyDisplay} Warranty</span>
       </div>
       <div class="product-price">
         <div class="price-block">
@@ -522,7 +522,7 @@ function card(p) {
         </div>
         <span class="saving">${savingBadge}</span>
       </div>
-      <div class="product-delivery-note">⚡ Official Vendor Directory · Direct Access</div>
+      <div class="product-delivery-note">Official Vendor Directory · Direct Access</div>
       <div class="card-actions directory-actions">
         <a class="buy-now-card explore-tool-btn" href="${toolDetailPath(p)}">Explore Free Tool ↗</a>
         <a class="detail-button" href="${toolDetailPath(p)}" aria-label="View details for ${escapeHTML(p.name)}">View details</a>
@@ -559,7 +559,7 @@ function card(p) {
       <div class="product-specs">
         <span><i></i>${p.duration}</span>
         <span>${p.access} Access</span>
-        <span>🛡️ ${p.warranty || '7-Day'}</span>
+        <span>${p.warranty || '7-Day'} Warranty</span>
       </div>
       <div class="product-price">
         <div class="price-block">
@@ -568,7 +568,7 @@ function card(p) {
         </div>
         ${savingBadgeHtml}
       </div>
-      <div class="product-delivery-note">⚡ Verified WhatsApp Delivery · After Confirmation</div>
+      <div class="product-delivery-note">Verified WhatsApp Delivery · After Confirmation</div>
       <div class="card-actions">
         <button class="buy-now-card" data-order="${p.id}">${svg('i-whatsapp')} Buy now</button>
         <a class="detail-button" href="${toolDetailPath(p)}" aria-label="View details for ${escapeHTML(p.name)}">View details</a>
