@@ -1801,7 +1801,7 @@
   <header class="site-header">
     <a class="brand" href="#top">
       <span class="brand-mark-3d">
-        <img src="assets/brand-logo-light.webp" width="119" height="119" alt="Diamond badge emblem" class="brand-nav-logo" fetchpriority="high" decoding="async">
+        <img src="assets/brand-logo-light.webp" width="119" height="119" alt="" class="brand-nav-logo" fetchpriority="high" decoding="async">
       </span>
       <span class="brand-title">AI TOOL <b>GEMS</b><small>WORLDWIDE &amp; PK</small></span>
     </a>
@@ -1822,7 +1822,11 @@
     </div>
   </header>
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-    <a href="#products">Marketplace</a><a href="deals/">Deals</a><a href="#categories">Categories</a><a href="guides/">Guides &amp; Blog</a><a href="#finder">Find my tool</a><a href="#how">How it works</a>
+    <div class="mobile-nav-head">
+      <span>Menu</span>
+      <button type="button" class="mobile-nav-close" id="closeMobileNav" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <a href="#products">Marketplace</a><a href="tools/">Tools Directory (209)</a><a href="#categories">Categories</a><a href="compare/">Compare</a><a href="deals/">Deals</a><a href="guides/">Guides &amp; Blog</a><a href="#finder">Find my tool</a><a href="#how">How it works</a>
   </nav>
 
   <main id="top" tabindex="-1">
@@ -11397,6 +11401,6 @@
     })();
     </script>
     <script src="attribution.js" defer></script>
-    <script src="app.js?v=214" defer></script>
+    <script src="app.js?v=215" defer></script>
   </body>
 </html>

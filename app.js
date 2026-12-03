@@ -1701,6 +1701,12 @@ if (clearFilt) {
 }
 
 const menuBtn = $('#menuButton');
+const closeMobileNavBtn = $('#closeMobileNav');
+function closeMobileDrawer() {
+  const mobNav = $('#mobileNav');
+  if (mobNav) mobNav.classList.remove('show');
+  if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+}
 if (menuBtn) {
   menuBtn.setAttribute('aria-expanded', 'false');
   menuBtn.setAttribute('aria-controls', 'mobileNav');
@@ -1709,16 +1715,22 @@ if (menuBtn) {
     if (mobNav) {
       const isOpen = mobNav.classList.toggle('show');
       menuBtn.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen && closeMobileNavBtn) closeMobileNavBtn.focus();
     }
   };
+}
+if (closeMobileNavBtn) {
+  closeMobileNavBtn.addEventListener('click', () => {
+    closeMobileDrawer();
+    if (menuBtn) menuBtn.focus();
+  });
 }
 
 const mobileNav = $('#mobileNav');
 if (mobileNav) {
   mobileNav.addEventListener('click', e => {
     if (!e.target.closest('a')) return;
-    mobileNav.classList.remove('show');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    closeMobileDrawer();
   });
 }
 
