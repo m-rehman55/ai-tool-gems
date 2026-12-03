@@ -250,8 +250,21 @@
 <body>
   <a href="#top" class="skip-to-content">Skip to main content</a>
   <header class="topbar">
-    <a class="brand" href="../../"><img src="../../assets/brand-logo-light.webp" width="48" height="48" alt="AI Tool Gems logo" loading="lazy"><span>AI TOOL <b>GEMS</b><small>WORLDWIDE &amp; PK</small></span></a>
-    <nav aria-label="Main navigation"><a href="../../#products">All tools</a><a href="../../#categories">Categories</a><a href="../../guides/">Guides &amp; Blog</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a></nav>
+    <a class="brand" href="../../">
+      <img src="../../assets/brand-logo-light.webp" width="44" height="44" alt="" loading="lazy">
+      <span>AI TOOL <b>GEMS</b><small>WORLDWIDE &amp; PK</small></span>
+    </a>
+    <button type="button" class="topbar-menu-btn" aria-expanded="false" aria-label="Toggle navigation menu" onclick="var h=this.closest('.topbar');var o=h.classList.toggle('nav-open');this.setAttribute('aria-expanded',String(o));">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav aria-label="Main navigation">
+      <a href="../../tools/" aria-current="page">Tools</a>
+      <a href="../../#categories">Categories</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../deals/">Deals</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../find/" class="topbar-cta">Find My Tool</a>
+    </nav>
   </header>
   <main id="top" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../tools/">AI tools</a><span>/</span><span aria-current="page">Leonardo AI Essential</span></nav>
