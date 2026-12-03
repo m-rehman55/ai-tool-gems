@@ -2039,3 +2039,48 @@ body > footer {
     justify-content: center;
   }
 }
+
+/* Mobile Above-the-Fold Optimization: surface #products immediately without scrolling past 3D stage */
+@media (max-width: 760px) {
+  .hero-visual {
+    display: none !important;
+  }
+  .hero {
+    min-height: 0 !important;
+    padding-top: 10px !important;
+    padding-bottom: 6px !important;
+  }
+  .hero h1 {
+    font-size: 24px !important;
+    line-height: 1.15 !important;
+    margin-block: 2px 6px !important;
+  }
+  .hero-copy > p {
+    font-size: 13px !important;
+    line-height: 1.42 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hero-actions {
+    margin-top: 10px !important;
+    gap: 8px !important;
+  }
+  .payment-disclosure-wrapper {
+    margin-block: 6px 8px !important;
+  }
+  .payment-disclosure-summary {
+    padding: 10px 12px !important;
+  }
+  .products-section {
+    padding-top: 12px !important;
+  }
+  .products-section .section-head {
+    margin-bottom: 10px !important;
+    gap: 8px !important;
+  }
+  .products-section .section-head h2 {
+    font-size: 22px !important;
+  }
+}
