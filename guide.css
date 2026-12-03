@@ -552,6 +552,18 @@ footer.site-footer,
   }
 }
 
+/* UI/UX PRO MAX & UNSLOP: READING COMFORT & TABULAR TABLES */
+.article,
+.toc,
+.guide-card {
+  border-color: rgba(23, 60, 53, 0.12);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+table td,
+table th {
+  font-variant-numeric: tabular-nums;
+}
+
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {

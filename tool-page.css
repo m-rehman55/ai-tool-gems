@@ -1048,94 +1048,29 @@ footer.site-footer,
   }
 }
 
-/* ==========================================================
-   AGENCY DESIGN DIVISION: UNIFIED STICKY TOPBAR & MOBILE MENU
-   ========================================================== */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  min-height: 68px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* UI/UX PRO MAX & UNSLOP: TABULAR NUMERALS & QUIET SURFACES */
+.price,
+table td,
+table th,
+dd {
+  font-variant-numeric: tabular-nums;
 }
-.topbar nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
+.product-layout,
+.content-grid > div,
+.faq-section,
+.tool-overview,
+.page-header,
+.page-section {
+  border-color: rgba(23, 60, 53, 0.12);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
-.topbar nav a {
-  color: #35584e;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 6px 8px;
-  border-radius: 8px;
-  transition: color 0.2s ease, background-color 0.2s ease;
+.buy {
+  background: #167a40;
+  box-shadow: 0 4px 12px rgba(22, 122, 64, 0.18);
+  transition: background-color 0.18s ease, transform 0.18s ease;
 }
-.topbar nav a:hover {
-  color: #153f37;
-  background: #edf7f1;
-}
-.topbar nav a[aria-current="page"] {
-  color: #153f37;
-  background: #e1f5e9;
-  font-weight: 800;
-}
-.topbar nav a.topbar-cta {
-  background: #175c4d;
-  color: #ffffff;
-  padding: 8px 14px;
-  border-radius: 999px;
-}
-.topbar nav a.topbar-cta:hover {
-  background: #12483c;
-  color: #ffffff;
-}
-.topbar-menu-btn {
-  display: none;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line, #d9e6df);
-  border-radius: 10px;
-  background: #f5faf6;
-  color: var(--ink, #153f37);
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-@media (max-width: 820px) {
-  .topbar {
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    min-height: 62px !important;
-    padding: 10px 16px !important;
-    gap: 10px !important;
-  }
-  .topbar-menu-btn {
-    display: inline-flex;
-  }
-  .topbar nav {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    padding-top: 8px;
-    border-top: 1px solid var(--line, #d9e6df);
-  }
-  .topbar.nav-open nav {
-    display: flex;
-  }
-  .topbar nav a {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    padding: 8px 12px;
-  }
+.buy:hover {
+  background: #136635;
 }
 
 /* REDUCED MOTION */

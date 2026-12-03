@@ -2084,3 +2084,61 @@ body > footer {
     font-size: 22px !important;
   }
 }
+
+/* ==========================================================
+   UI/UX PRO MAX & UNSLOP: CALM CHROME, SOLID INK & TABULAR NUMBERS
+   ========================================================== */
+.announcement {
+  background: #173c35 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #e6f2ed !important;
+}
+.announcement-badge {
+  background: #b7ef59 !important;
+  color: #173c35 !important;
+  letter-spacing: 0.06em;
+}
+.brand-title b,
+.hero h1 em,
+.hero-copy h1 em {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #175c4d !important;
+  color: #175c4d !important;
+  font-style: normal;
+}
+.hero-glow,
+.gem-halo-bloom {
+  display: none !important;
+}
+.product-card,
+.category-card,
+.steps-grid,
+.stack-card,
+.wa-real-ss-card,
+.home-guide-grid article,
+.faq-list details {
+  border-color: rgba(23, 60, 53, 0.12) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  transition: border-color 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+.product-card:hover,
+.home-guide-grid article:hover,
+.wa-real-ss-card:hover {
+  border-color: rgba(23, 92, 77, 0.34) !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08) !important;
+}
+.product-price,
+.price,
+.stack-price,
+.saving,
+.cart-button b,
+table td,
+table th {
+  font-variant-numeric: tabular-nums;
+}
+.eyebrow {
+  letter-spacing: 0.08em !important;
+  font-weight: 700 !important;
+}
